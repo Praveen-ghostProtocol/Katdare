@@ -89,21 +89,26 @@ tr>:last-child{background:var(--ink);color:var(--paper);font-weight:700}
  .cover h1{font-size:12vw}
 }
 
-/* car photo: words in the sky, numbers on the ground, car left clear */
-.sky{display:flex;flex-direction:column;justify-content:flex-start}
+/* full-screen car photo, never cropped: contain, words in the sky, numbers on the ground */
+.sky{display:flex;flex-direction:column;justify-content:flex-start;gap:2.2vh}
+.sky .lead{max-width:62ch}
 .sky .stats{margin-top:auto}
-.sky>.photo img{filter:none}
-.sky::before{background:linear-gradient(180deg,rgb(14 13 11/.92),rgb(14 13 11/.65) 28%,transparent 48% 66%,rgb(14 13 11/.9) 84%)}
-/* team photo: shown whole, so nobody is cropped or covered */
+.sky>.photo{place-items:center}
+.sky>.photo img{object-fit:contain;filter:none}
+.sky::before{background:linear-gradient(180deg,rgb(14 13 11/.92),rgb(14 13 11/.6) 28%,transparent 44% 68%,rgb(14 13 11/.88) 84%)}
+@media (max-width:800px){
+ .sky>.photo{position:relative;inset:auto;order:-1;flex:none;width:100%;height:auto;aspect-ratio:2000/1094;padding:0;z-index:0}
+ .sky::before{display:none}
+ .sky .stats{margin-top:0}
+}
+
+/* photo beside the words, shown whole: nothing cropped or covered */
 .team{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:4vw}
 .team .photo{height:auto;aspect-ratio:2000/1123;border:0}
 .team .stats{grid-template-columns:repeat(3,auto);justify-content:start;gap:0 1.5rem}
 .team .stats div{padding-right:0}
 .team .stats b{font-size:clamp(1.8rem,2.8vw,3rem)}
 @media (max-width:800px){
- .sky>.photo{position:relative;inset:auto;order:-1;flex:none;width:100%;height:auto;aspect-ratio:2000/1094;padding:0;z-index:0}
- .sky::before{display:none}
- .sky .stats{margin-top:0}
  .team{grid-template-columns:minmax(0,1fr)}
 }
 
