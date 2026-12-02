@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siddhartha Katdare</title>
+<meta name="description" content="Engineer, race team manager and product builder at IIT Madras.">
+<style>
+:root{--ink:#0e0d0b;--paper:#ece2cc;--red:#ea4a1f;--blue:#7f9cf5;--muted:#a89f8d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth;background:var(--ink)}
+body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--paper);line-height:1.4;overflow-x:hidden}
+/* film grain */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9;opacity:.13;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+section{min-height:100vh;min-height:100svh;scroll-snap-align:start;position:relative;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;gap:3.5vh;padding:9vh 7vw 14vh;isolation:isolate;background:var(--ink)}
+section.paper{background:var(--paper);color:var(--ink);--muted:#5d5648;--red:#c4330c;--blue:#1f3a93}
+section.red{background:#c4330c;--muted:#ffe3d6;--red:#fff}
+.kicker{font-size:.8rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--red);display:flex;gap:1rem;align-items:center}
+.kicker::after{content:"";height:1px;flex:1;background:currentColor;opacity:.4}
+h1,h2,.big{font-weight:800;letter-spacing:-.045em;line-height:.93;text-transform:uppercase}
+h1{font-size:clamp(3rem,min(11vw,17vh),11rem)}
+h2{font-size:clamp(2.4rem,min(6.4vw,11vh),6.6rem);text-wrap:balance}
+.split h2{font-size:clamp(2.3rem,min(4.8vw,9vh),5.4rem)}
+.bleed h1{font-size:clamp(3rem,min(11vw,15vh),11rem)}
+h1 em,h2 em{font-style:normal;color:var(--red)}
+.lead{font-size:clamp(1.05rem,1.7vw,1.6rem);max-width:36ch;text-wrap:pretty}
+.muted{color:var(--muted)}
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:5vw;align-items:center}
+.stack{display:grid;gap:3.5vh;min-width:0}
+
+/* photo slots: drop the file into assets/ and it replaces the label */
+.photo{position:relative;height:58vh;border:1px solid color-mix(in srgb,currentColor 30%,transparent);display:grid;place-items:center;overflow:hidden;
+ background:repeating-linear-gradient(135deg,transparent 0 14px,color-mix(in srgb,currentColor 5%,transparent) 14px 28px)}
+.photo::before{content:"assets/" attr(data-file);font-size:.75rem;letter-spacing:.15em;color:var(--muted)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(.25) contrast(1.05)}
+.bleed>.photo{position:absolute;inset:0;height:auto;border:0;z-index:-2;place-items:start end;padding:2rem}
+.bleed::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--ink) 8%,rgb(14 13 11/.55) 55%,rgb(14 13 11/.25))}
+.bleed{align-content:end}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:2px solid currentColor}
+.stats div{padding:2vh 1.2rem 0 0}
+.stats b{display:block;font-size:clamp(2.2rem,5vw,5rem);letter-spacing:-.05em;line-height:1}
+.stats span{font-size:.85rem;color:var(--muted);display:block;margin-top:.5rem;max-width:26ch}
+.tags{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none}
+.tags li{border:1px solid currentColor;padding:.5rem .9rem;font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2rem}
+.cards article{border-top:2px solid currentColor;padding-top:1.2rem}
+.cards h3{font-size:clamp(1.4rem,2.4vw,2.3rem);letter-spacing:-.03em;line-height:1;text-transform:uppercase;margin-bottom:.8rem}
+.cards i{display:block;font-style:normal;font-weight:700;color:var(--red);margin-bottom:.6rem}
+
+.scroll-x{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:clamp(.85rem,1.2vw,1.15rem);min-width:560px}
+th,td{text-align:left;padding:1.5vh .8rem;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+th{text-transform:uppercase;letter-spacing:.08em;font-size:.75rem}
+tr>:last-child{background:var(--ink);color:var(--paper);font-weight:700}
+
+/* phone mockup */
+.phone{justify-self:center;width:min(310px,80vw);aspect-ratio:9/18.5;max-height:72vh;border:9px solid #26231e;border-radius:42px;background:var(--paper);color:var(--ink);padding:22px 16px;display:flex;flex-direction:column;gap:11px;font-size:.82rem;box-shadow:0 40px 90px #000a;overflow:hidden}
+.phone header{display:flex;justify-content:space-between;font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:.7rem}
+.chart{width:100%;height:21%;flex:none;border-block:1px solid #0e0d0b33}
+.chart path{fill:none;stroke:#1f3a93;stroke-width:3;stroke-dasharray:600;stroke-dashoffset:600}
+.bubble{padding:10px 12px;border:1px solid var(--ink);opacity:0;transform:translateY(12px)}
+.bubble.you{background:var(--ink);color:var(--paper);margin-left:26px}
+.bubble.opti{margin-right:14px}
+.score{display:grid;grid-template-columns:58px 1fr;gap:5px 8px;align-items:center;font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;opacity:0}
+.score s{display:block;height:7px;background:#c4330c;width:0}
+.on .chart path{animation:draw 2s ease forwards}
+.on .bubble.you{animation:up .5s 1.6s forwards}
+.on .bubble.opti{animation:up .5s 2.9s forwards}
+.on .score{animation:up .5s 4s forwards}
+.on .score s{animation:grow .9s 4.2s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes up{to{opacity:1;transform:none}}
+@keyframes grow{to{width:var(--w)}}
+
+/* the road */
+nav{position:fixed;left:7vw;right:7vw;bottom:2.6vh;z-index:8;mix-blend-mode:difference;color:#fff}
+nav .road{height:2px;background:#fff5;position:relative;margin-bottom:8px}
+nav .car{position:absolute;top:-5px;left:0;width:22px;height:12px;margin-left:-11px;background:#fff;clip-path:polygon(0 100%,18% 45%,55% 0,100% 100%);transition:left .6s ease}
+nav .stop{display:flex;justify-content:space-between;font-size:.68rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+
+footer{display:flex;flex-wrap:wrap;gap:1.2rem 2rem}
+footer a{color:inherit;font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:.85rem;text-underline-offset:6px}
+footer a:not([href]){opacity:.55;text-decoration:underline dashed}
+:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+
+@media (max-width:800px){
+ html{scroll-snap-type:y proximity}
+ .split{grid-template-columns:1fr}
+ .photo{height:36vh}
+ nav{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<section class="bleed" data-stop="Start" data-year="2005">
+  <div class="photo" data-file="me.jpg"><img src="assets/me.jpg" alt="Siddhartha Katdare" onerror="this.remove()"></div>
+  <p class="kicker">A road trip, 2005 to now</p>
+  <h1>Siddhartha<br><em>Katdare</em></h1>
+  <p class="lead">IIT Madras · BTech Engineering Design + MTech Data Science · Class of 2028</p>
+</section>
+
+<section data-stop="You" data-year="2005">
+  <p class="kicker">The twin</p>
+  <h2>I grew up with a twin.<br><em>It was a startup.</em></h2>
+  <p class="lead">In 2005 my mother had me. A month later, she started up. Stellaris Technologies and I have been growing up side by side ever since.</p>
+</section>
+
+<section class="paper" data-stop="You" data-year="Childhood">
+  <p class="kicker">First build</p>
+  <h2>Fail 100 times.<br><em>Then it floats.</em></h2>
+  <p class="lead">Dad and I built a working model of a magnetic levitation train. I fell in love with failing over and over until something worked.</p>
+</section>
+
+<section data-stop="You" data-year="2024">
+  <p class="kicker">Agnirath</p>
+  <div class="split">
+    <div class="stack">
+      <h2>A car built in the dark.<br><em>Born to race in the sun.</em></h2>
+      <p class="lead">I joined IIT Madras's solar car team, a team that had known failure and was eager to build from nothing. We built the car from scratch by hand: 18-hour days, breaking only for food and sleep.</p>
+    </div>
+    <div class="photo" data-file="build.jpg"><img src="assets/build.jpg" alt="Building the Agnirath solar car" onerror="this.remove()"></div>
+  </div>
+</section>
+
+<section class="bleed" data-stop="You" data-year="2025">
+  <div class="photo" data-file="australia.jpg"><img src="assets/australia.jpg" alt="The solar car racing in Australia" onerror="this.remove()"></div>
+  <p class="kicker">World Solar Challenge, Australia</p>
+  <h2>Green flag.</h2>
+  <p class="lead">Vehicle dynamics crew, race-side engineer, and the one behind every frame of our footage. We were the first Indian team in 12 years to clear scrutineering.</p>
+  <div class="stats">
+    <div><b>652 km</b><span>The furthest an Indian team had raced in Australia</span></div>
+    <div><b>3,000 km</b><span>The dream. We weren't satisfied.</span></div>
+  </div>
+</section>
+
+<section class="red" data-stop="You" data-year="2025–26">
+  <p class="kicker">Back to the drawing board</p>
+  <h2>120 km.<br>No brakes.</h2>
+  <p class="lead">Nine months of refining and track testing. One afternoon we covered 300 km, with me driving 120 of them without brakes. A risk that paid off.</p>
+  <div class="stats">
+    <div><b>9</b><span>months refining the car</span></div>
+    <div><b>1,000+</b><span>km of track testing</span></div>
+    <div><b>300</b><span>km in a single afternoon</span></div>
+  </div>
+</section>
+
+<section class="bleed" data-stop="You" data-year="2026">
+  <div class="photo" data-file="summit.jpg"><img src="assets/summit.jpg" alt="Team Agnirath at the top of the world" onerror="this.remove()"></div>
+  <p class="kicker">Sasol Solar Challenge, South Africa · Team Manager</p>
+  <h1><em>3rd.</em><br>On debut.</h1>
+  <p class="lead">I led a team of 25 and ran all of its operations through one of the most brutal solar races on earth. Reliability issues hit. We endured.</p>
+  <div class="stats">
+    <div><b>1,192.6</b><span>km, Johannesburg to Cape Town</span></div>
+    <div><b>8</b><span>days of racing</span></div>
+    <div><b>25</b><span>people on the team</span></div>
+  </div>
+</section>
+
+<section data-stop="You" data-year="Now">
+  <p class="kicker">Off the track</p>
+  <div class="split">
+    <div class="stack">
+      <h2>I love figuring things out, <em>especially under pressure.</em></h2>
+      <ul class="tags" aria-label="Drawn to">
+        <li>Product management</li><li>Product design</li><li>AI × mechanical × robotics</li><li>Racing</li><li>Core engineering</li>
+      </ul>
+      <p class="lead muted">Hobbies: Carnatic music, piano (Trinity Grade 6), keyboard and guitar (Grade 4), and filmmaking with iitmtv.</p>
+    </div>
+    <div class="photo" data-file="music.jpg"><img src="assets/music.jpg" alt="Siddhartha playing music" onerror="this.remove()"></div>
+  </div>
+</section>
+
+<section class="paper" data-stop="The problem" data-year="Now">
+  <p class="kicker">The problem</p>
+  <h1>How many of<br>you <em>invest?</em></h1>
+  <p class="lead">One day on the last bench, not paying attention to class, I saw my friend investing. I wanted to learn. I had no idea where to start.</p>
+</section>
+
+<section class="paper" data-stop="The problem" data-year="Now">
+  <p class="kicker">We asked 100 students</p>
+  <h2>The wall is <em>“how?”</em> and <em>fear.</em></h2>
+  <div class="cards">
+    <article><i>01</i><h3>They invest blind</h3><p>On the word of a father, a brother or a relative.</p></article>
+    <article><i>02</i><h3>Or not at all</h3><p>No money, or money they're scared to lose. The market feels like gambling.</p></article>
+    <article><i>03</i><h3>Learning is a slog</h3><p>Resources aren't scarce. They're long, scattered and need patience.</p></article>
+  </div>
+</section>
+
+<section data-stop="The solution" data-year="Optimus">
+  <p class="kicker">The solution · Optimus Arena</p>
+  <div class="split">
+    <div class="stack">
+      <h2>Duolingo,<br>for the <em>markets.</em></h2>
+      <p class="lead">Bite-sized lessons, practice with virtual money on real Indian market history, plus leaderboards and competitions. We're building a coach that grades your reasoning, so trading becomes less feeling and more informed guessing.</p>
+      <ul class="tags"><li>Learn</li><li>Practise</li><li>Get coached</li></ul>
+      <p class="muted">Prototype stage · <a href="https://optimusarena.com" target="_blank" rel="noopener" style="color:inherit">optimusarena.com</a></p>
+    </div>
+    <div class="phone" role="img" aria-label="Illustrative mockup: a user explains a practice trade and the coach scores the reasoning">
+      <header><span>Optimus</span><span>Practice arena</span></header>
+      <strong>ACME Ltd · virtual ₹10,000</strong>
+      <svg class="chart" viewBox="0 0 260 90" preserveAspectRatio="none"><path d="M0 70 L30 62 L55 74 L85 48 L110 55 L140 30 L165 42 L195 22 L225 34 L260 10"/></svg>
+      <div class="bubble you">I'm buying because it has gone up all week.</div>
+      <div class="bubble opti"><b>Opti:</b> That's momentum, not a thesis. What would make you sell?</div>
+      <div class="score">
+        <span>Thesis</span><s style="--w:35%"></s>
+        <span>Risk</span><s style="--w:50%"></s>
+        <span>Sizing</span><s style="--w:80%"></s>
+        <span>Bias</span><s style="--w:40%"></s>
+      </div>
+      <small style="margin-top:auto;opacity:.6">Illustrative mockup</small>
+    </div>
+  </div>
+</section>
+
+<section class="paper" data-stop="The market" data-year="Why now">
+  <p class="kicker">Why now</p>
+  <h2>Aware. <em>Not in.</em></h2>
+  <div class="stats">
+    <div><b>4.5 Cr</b><span>students in higher education, starting their financial lives</span></div>
+    <div><b>63%</b><span>of Indian households know of securities-market products (SEBI, 2025)</span></div>
+    <div><b>9.5%</b><span>actually participate</span></div>
+  </div>
+</section>
+
+<section class="paper" data-stop="The market" data-year="Rivals">
+  <p class="kicker">Who else is here</p>
+  <h2>Others let you trade. <em>We grade the why.</em></h2>
+  <div class="scroll-x">
+    <table>
+      <thead><tr><th></th><th>StockGro</th><th>FrontPage</th><th>Neostox</th><th>Optimus (building)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Virtual trading</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Their focus</th><td>Contests, lessons, experts</td><td>Social network</td><td>F&amp;O and analysis tools</td><td>Beginners</td></tr>
+        <tr><th scope="row">Grades your reasoning</th><td>Not seen</td><td>Not seen</td><td>Not seen</td><td>The core idea</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted" style="font-size:.75rem">Based on public listings and websites, December 2026.</p>
+</section>
+
+<section data-stop="The market" data-year="Today">
+  <p class="kicker">Where we are</p>
+  <h2>Validate first.<br><em>Then build.</em></h2>
+  <div class="stats">
+    <div><b>100+</b><span>beta waitlist sign-ups</span></div>
+    <div><b>₹3.5 L</b><span>grant, incubated at Nirmaan, IIT Madras</span></div>
+    <div><b>₹2 L</b><span>from IIT Madras's pre-incubation cell</span></div>
+  </div>
+  <p class="lead">Beta users liked it and told us to make the learning path clearer. That's what we're fixing.</p>
+  <p class="muted">Siddhartha (Chief Product Officer) · Praveen · Pranav · Tanish</p>
+</section>
+
+<section data-stop="Destination" data-year="Next">
+  <p class="kicker">Looking back, it all fits</p>
+  <h1>Build it.<br>Break it.<br><em>Build it better.</em></h1>
+  <!-- add href="..." to each link; links without one show as dashed -->
+  <footer><a>Email</a><a>LinkedIn</a><a>Instagram</a><a>Résumé</a></footer>
+</section>
+
+<nav aria-hidden="true">
+  <div class="road"><div class="car"></div></div>
+  <div class="stop"><span id="stop"></span><span id="year"></span></div>
+</nav>
+
+<script>
+const slides = [...document.querySelectorAll('section')];
+const car = document.querySelector('.car'), stopEl = document.getElementById('stop'), yearEl = document.getElementById('year');
+let at = 0;
+const seen = new IntersectionObserver(entries => entries.forEach(e => {
+  e.target.classList.toggle('on', e.isIntersecting);
+  if (!e.isIntersecting) return;
+  at = slides.indexOf(e.target);
+  car.style.left = at / (slides.length - 1) * 100 + '%';
+  stopEl.textContent = e.target.dataset.stop;
+  yearEl.textContent = e.target.dataset.year;
+}), {threshold: .5});
+slides.forEach(s => seen.observe(s));
+
+// presenting: arrows / space / clicker (PageUp, PageDown) move one slide, F toggles fullscreen
+addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest('a')&& e.key === ' ') return;
+  if (e.key.toLowerCase() === 'f') {
+    document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    return;
+  }
+  const step = ['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key) ? 1
+             : ['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key) ? -1 : 0;
+  if (!step) return;
+  e.preventDefault();
+  at = Math.min(slides.length - 1, Math.max(0, at + step));
+  slides[at].scrollIntoView();
+});
+</script>
+</body>
+</html>
