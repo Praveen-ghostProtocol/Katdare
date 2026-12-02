@@ -35,6 +35,7 @@ h1 em,h2 em{font-style:normal;color:var(--red)}
  background:repeating-linear-gradient(135deg,transparent 0 14px,color-mix(in srgb,currentColor 5%,transparent) 14px 28px)}
 .photo::before{content:"assets/" attr(data-file);font-size:.75rem;letter-spacing:.15em;color:var(--muted)}
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(.25) contrast(1.05)}
+.photo.tall{height:68vh;aspect-ratio:478/850;max-width:100%;justify-self:center}
 .bleed>.photo{position:absolute;inset:0;height:auto;border:0;z-index:-2;place-items:start end;padding:2rem}
 .bleed::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--ink) 8%,rgb(14 13 11/.55) 55%,rgb(14 13 11/.25))}
 .bleed{align-content:end}
@@ -75,6 +76,19 @@ tr>:last-child{background:var(--ink);color:var(--paper);font-weight:700}
 @keyframes up{to{opacity:1;transform:none}}
 @keyframes grow{to{width:var(--w)}}
 
+/* cover: photo on the right, name on the left */
+.cover h1{font-size:clamp(2.6rem,min(6.6vw,15vh),8rem)}
+.cover .lead{max-width:28ch}
+.cover>.photo{left:42%}
+.cover>.photo img{object-position:72% 50%}
+.cover::before{left:42%;background:linear-gradient(90deg,var(--ink),rgb(14 13 11/.7) 22%,transparent 46%),linear-gradient(0deg,var(--ink) 2%,transparent 30%)}
+@media (max-width:800px){
+ .cover>.photo{left:0;bottom:32%}
+ .cover>.photo img{object-position:66% 50%}
+ .cover::before{left:0;bottom:32%;background:linear-gradient(0deg,var(--ink),transparent 35%)}
+ .cover h1{font-size:12vw}
+}
+
 /* the road */
 nav{position:fixed;left:7vw;right:7vw;bottom:2.6vh;z-index:8;mix-blend-mode:difference;color:#fff}
 nav .road{height:2px;background:#fff5;position:relative;margin-bottom:8px}
@@ -100,7 +114,7 @@ footer a:not([href]){opacity:.55;text-decoration:underline dashed}
 </head>
 <body>
 
-<section class="bleed" data-stop="Start" data-year="2005">
+<section class="bleed cover" data-stop="Start" data-year="2005">
   <div class="photo" data-file="me.jpg"><img src="assets/me.jpg" alt="Siddhartha Katdare" onerror="this.remove()"></div>
   <p class="kicker">A road trip, 2005 to now</p>
   <h1>Siddhartha<br><em>Katdare</em></h1>
@@ -126,7 +140,7 @@ footer a:not([href]){opacity:.55;text-decoration:underline dashed}
       <h2>A car built in the dark.<br><em>Born to race in the sun.</em></h2>
       <p class="lead">I joined IIT Madras's solar car team, a team that had known failure and was eager to build from nothing. We built the car from scratch by hand: 18-hour days, breaking only for food and sleep.</p>
     </div>
-    <div class="photo" data-file="build.jpg"><img src="assets/build.jpg" alt="Building the Agnirath solar car" onerror="this.remove()"></div>
+    <div class="photo tall" data-file="build.jpg"><img src="assets/build.jpg" alt="Building the Agnirath solar car" onerror="this.remove()"></div>
   </div>
 </section>
 
