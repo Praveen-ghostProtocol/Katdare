@@ -89,6 +89,24 @@ tr>:last-child{background:var(--ink);color:var(--paper);font-weight:700}
  .cover h1{font-size:12vw}
 }
 
+/* car photo: words in the sky, numbers on the ground, car left clear */
+.sky{display:flex;flex-direction:column;justify-content:flex-start}
+.sky .stats{margin-top:auto}
+.sky>.photo img{filter:none}
+.sky::before{background:linear-gradient(180deg,rgb(14 13 11/.92),rgb(14 13 11/.65) 28%,transparent 48% 66%,rgb(14 13 11/.9) 84%)}
+/* team photo: shown whole, so nobody is cropped or covered */
+.team{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:4vw}
+.team .photo{height:auto;aspect-ratio:2000/1123;border:0}
+.team .stats{grid-template-columns:repeat(3,auto);justify-content:start;gap:0 1.5rem}
+.team .stats div{padding-right:0}
+.team .stats b{font-size:clamp(1.8rem,2.8vw,3rem)}
+@media (max-width:800px){
+ .sky>.photo{position:relative;inset:auto;order:-1;flex:none;width:100%;height:auto;aspect-ratio:2000/1094;padding:0;z-index:0}
+ .sky::before{display:none}
+ .sky .stats{margin-top:0}
+ .team{grid-template-columns:minmax(0,1fr)}
+}
+
 /* the road */
 nav{position:fixed;left:7vw;right:7vw;bottom:2.6vh;z-index:8;mix-blend-mode:difference;color:#fff}
 nav .road{height:2px;background:#fff5;position:relative;margin-bottom:8px}
@@ -97,7 +115,6 @@ nav .stop{display:flex;justify-content:space-between;font-size:.68rem;font-weigh
 
 footer{display:flex;flex-wrap:wrap;gap:1.2rem 2rem}
 footer a{color:inherit;font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:.85rem;text-underline-offset:6px}
-footer a:not([href]){opacity:.55;text-decoration:underline dashed}
 :focus-visible{outline:3px solid var(--blue);outline-offset:4px}
 
 @media (max-width:800px){
@@ -144,8 +161,8 @@ footer a:not([href]){opacity:.55;text-decoration:underline dashed}
   </div>
 </section>
 
-<section class="bleed" data-stop="You" data-year="2025">
-  <div class="photo" data-file="australia.jpg"><img src="assets/australia.jpg" alt="The solar car racing in Australia" onerror="this.remove()"></div>
+<section class="bleed sky" data-stop="You" data-year="2025">
+  <div class="photo" data-file="australia.jpg"><img src="assets/australia.jpg" alt="The Agnirath solar car at speed on an open road" onerror="this.remove()"></div>
   <p class="kicker">World Solar Challenge, Australia</p>
   <h2>Green flag.</h2>
   <p class="lead">Vehicle dynamics crew, race-side engineer, and the one behind every frame of our footage. We were the first Indian team in 12 years to clear scrutineering.</p>
@@ -166,15 +183,19 @@ footer a:not([href]){opacity:.55;text-decoration:underline dashed}
   </div>
 </section>
 
-<section class="bleed" data-stop="You" data-year="2026">
-  <div class="photo" data-file="summit.jpg"><img src="assets/summit.jpg" alt="Team Agnirath at the top of the world" onerror="this.remove()"></div>
+<section data-stop="You" data-year="2026">
   <p class="kicker">Sasol Solar Challenge, South Africa · Team Manager</p>
-  <h1><em>3rd.</em><br>On debut.</h1>
-  <p class="lead">I led a team of 25 and ran all of its operations through one of the most brutal solar races on earth. Reliability issues hit. We endured.</p>
-  <div class="stats">
-    <div><b>1,192.6</b><span>km, Johannesburg to Cape Town</span></div>
-    <div><b>8</b><span>days of racing</span></div>
-    <div><b>25</b><span>people on the team</span></div>
+  <div class="split team">
+    <div class="stack">
+      <h2><em>3rd.</em><br>On debut.</h2>
+      <p class="lead">I led a team of 25 and ran all of its operations through one of the most brutal solar races on earth. Reliability issues hit. We endured.</p>
+      <div class="stats">
+        <div><b>1,192.6</b><span>km, Johannesburg to Cape Town</span></div>
+        <div><b>8</b><span>days of racing</span></div>
+        <div><b>25</b><span>people on the team</span></div>
+      </div>
+    </div>
+    <div class="photo" data-file="summit.jpg"><img src="assets/summit.jpg" alt="Team Agnirath celebrating around their solar car, mountains behind" onerror="this.remove()"></div>
   </div>
 </section>
 
@@ -275,8 +296,7 @@ footer a:not([href]){opacity:.55;text-decoration:underline dashed}
 <section data-stop="Destination" data-year="Next">
   <p class="kicker">Looking back, it all fits</p>
   <h1>Build it.<br>Break it.<br><em>Build it better.</em></h1>
-  <!-- add href="..." to each link; links without one show as dashed -->
-  <footer><a>Email</a><a>LinkedIn</a><a>Instagram</a><a>Résumé</a></footer>
+  <footer><a href="mailto:siddharthakatdare@gmail.com">siddharthakatdare@gmail.com</a><a href="https://www.linkedin.com/in/siddhartha-katdare/" target="_blank" rel="noopener">LinkedIn</a></footer>
 </section>
 
 <nav aria-hidden="true">
